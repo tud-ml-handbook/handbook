@@ -1,0 +1,23 @@
+# Checks the changed pages against the style guide on pull requests. Advisory: it does not block
+# a merge, and it does not touch the published book.
+name: style-lint
+
+on:
+  pull_request:
+    paths:
+    - book/**
+    - authoring/**
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+    - uses: actions/checkout@v7
+    - uses: actions/setup-node@v7
+      with:
+        node-version: 24
+    - run: node authoring/assist.mjs lint

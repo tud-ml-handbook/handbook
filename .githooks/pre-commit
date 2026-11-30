@@ -1,0 +1,4 @@
+#!/bin/sh
+# Runs the style checks without a language model on the pages in this commit, as staged.
+# Blocks the commit only on "must" findings. Skip once with: git commit --no-verify
+exec node authoring/assist.mjs lint --staged

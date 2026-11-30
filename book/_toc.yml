@@ -1,0 +1,15 @@
+format: jb-book
+root: intro.md
+
+parts:
+  - caption: Introduction
+    chapters:
+    - file: introduction/what-is-machine-learning.md
+  - caption: Supervised learning
+    chapters:
+    - file: supervised-learning/linear-regression.md
+    - file: supervised-learning/gradient-descent.md
+    - file: supervised-learning/k-nearest-neighbours.md
+  - caption: About
+    chapters:
+    - file: credits.md

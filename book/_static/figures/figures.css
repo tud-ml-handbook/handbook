@@ -1,0 +1,365 @@
+/* Styles for the interactive figures (see README.md). Colours come from the pydata-sphinx-theme
+   variables, so light and dark mode both work; the theme sets html[data-theme]. */
+
+/* Figure series colours: cyan and orange stay distinct for common colour-vision deficiencies.
+   Light mode uses darker shades for contrast on white. */
+:root {
+	--fig-a: #0077a3;
+	--fig-b: #c25400;
+}
+
+html[data-theme='dark'] {
+	--fig-a: #00a6d6;
+	--fig-b: #f5a04a;
+}
+
+/* Shared chrome. */
+.fig {
+	--fig-text-sm: 0.875rem;
+	--fig-line-strong: color-mix(in srgb, var(--pst-color-text-muted) 55%, transparent);
+	margin: 2rem 0;
+	padding: 0; /* Sphinx's basic.css pads every figure */
+	border: 1px solid var(--pst-color-border);
+	border-radius: 0.75rem;
+	background: var(--pst-color-background);
+	overflow: hidden;
+}
+
+.fig-plot {
+	display: block;
+	width: 100%;
+	touch-action: manipulation;
+	user-select: none;
+	-webkit-user-select: none;
+	cursor: crosshair;
+}
+
+.fig-controls {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.75rem 1.5rem;
+	padding: 0.875rem 1rem;
+	border-top: 1px solid var(--pst-color-border);
+	background: var(--pst-color-surface);
+}
+
+.fig figcaption {
+	margin: 0;
+	padding: 0.75rem 1rem;
+	border-top: 1px solid var(--pst-color-border);
+	font-family: inherit;
+	font-size: var(--fig-text-sm);
+	line-height: 1.55;
+	text-align: start;
+	color: var(--pst-color-text-muted);
+	text-wrap: pretty;
+}
+
+.fig-slider {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr) 3.5rem;
+	align-items: center;
+	gap: 0.625rem;
+	flex: 1 1 15rem;
+	min-width: 0;
+}
+
+.fig-slider label,
+.fig-label {
+	margin: 0;
+	font-size: var(--fig-text-sm);
+	color: var(--pst-color-text-muted);
+	white-space: nowrap;
+}
+
+.fig-slider input {
+	width: 100%;
+	margin: 0;
+	accent-color: var(--pst-color-primary);
+}
+
+.fig output,
+.fig-num {
+	font-family: var(--pst-font-family-monospace);
+	font-size: var(--fig-text-sm);
+	font-variant-numeric: tabular-nums;
+	color: var(--pst-color-text-base);
+}
+
+.fig-slider output {
+	text-align: right;
+}
+
+.fig-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem;
+}
+
+.fig-stats {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.25rem 1.25rem;
+	margin: 0 0 0 auto;
+	font-size: var(--fig-text-sm);
+	color: var(--pst-color-text-muted);
+}
+
+.fig-note {
+	flex-basis: 100%;
+	min-height: 1.5em;
+	margin: 0;
+	font-size: var(--fig-text-sm);
+	color: var(--pst-color-text-muted);
+}
+
+/* Out of the flex flow while empty, so it adds no gap, but still in the page for screen readers. */
+.fig-note:empty {
+	position: absolute;
+}
+
+.fig-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+	min-height: 2.25rem;
+	padding: 0.375rem 0.875rem;
+	border: 1px solid var(--fig-line-strong);
+	border-radius: 0.5rem;
+	background: var(--pst-color-background);
+	color: var(--pst-color-text-base);
+	font: inherit;
+	font-size: var(--fig-text-sm);
+	font-weight: 600;
+	line-height: 1.2;
+	cursor: pointer;
+	transition:
+		background-color 150ms ease-out,
+		border-color 150ms ease-out;
+}
+
+.fig-btn:hover {
+	border-color: var(--pst-color-text-muted);
+	background: var(--pst-color-surface);
+}
+
+.fig-btn[data-primary] {
+	border-color: transparent;
+	background: var(--pst-color-primary);
+	color: var(--pst-color-primary-text);
+}
+
+.fig-btn[data-primary]:hover {
+	background: var(--pst-color-primary-highlight);
+}
+
+.fig-btn:disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
+}
+
+.fig-btn:focus-visible {
+	outline: 2px solid var(--pst-color-primary);
+	outline-offset: 2px;
+}
+
+.fig-btn svg {
+	width: 0.875rem;
+	height: 0.875rem;
+	flex: none;
+}
+
+/* SVG plot marks. */
+.fig-plot .grid {
+	stroke: var(--pst-color-surface);
+}
+.fig-plot .axis {
+	fill: none;
+	stroke: var(--fig-line-strong);
+}
+.fig-plot .tick {
+	fill: var(--pst-color-text-muted);
+	font-size: 12px;
+	font-variant-numeric: tabular-nums;
+}
+.fig-plot .axis-label {
+	fill: var(--pst-color-text-muted);
+	font-size: 13px;
+	font-style: italic;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.fig-btn {
+		transition: none;
+	}
+}
+
+/* Linear regression (linear-regression.js). */
+.lr-figure .resid {
+	stroke: var(--fig-b);
+	stroke-width: 1.5;
+	stroke-dasharray: 3 3;
+}
+.lr-figure .model {
+	stroke: var(--fig-a);
+	stroke-width: 2.5;
+	stroke-linecap: round;
+}
+.lr-figure .pt {
+	fill: var(--pst-color-text-base);
+	stroke: var(--pst-color-background);
+	stroke-width: 1.5;
+}
+
+/* Gradient descent (gradient-descent.js). */
+.gd-figure .curve {
+	fill: none;
+	stroke: var(--pst-color-text-muted);
+	stroke-width: 2;
+}
+.gd-figure .traj {
+	fill: none;
+	stroke: var(--fig-a);
+	stroke-width: 1.5;
+	stroke-linejoin: round;
+	opacity: 0.75;
+}
+.gd-figure .past {
+	fill: var(--fig-a);
+	opacity: 0.55;
+}
+.gd-figure .now {
+	fill: var(--fig-a);
+	stroke: var(--pst-color-background);
+	stroke-width: 2;
+}
+.gd-figure .tangent {
+	stroke: var(--fig-b);
+	stroke-width: 2;
+	stroke-dasharray: 5 4;
+	stroke-linecap: round;
+}
+.gd-chip {
+	min-height: 2rem;
+	padding-inline: 0.625rem;
+	font-family: var(--pst-font-family-monospace);
+	font-weight: 500;
+}
+
+/* k-nearest neighbours (knn.js). The canvas reads its colours from these variables. */
+.knn-classes label {
+	position: relative;
+	margin: 0;
+}
+.knn-classes input {
+	position: absolute;
+	inset: 0;
+	margin: 0;
+	opacity: 0;
+	cursor: pointer;
+}
+.knn-classes span:not(.fig-label) {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.45rem;
+	min-height: 2.25rem;
+	padding: 0.375rem 0.75rem;
+	border: 1px solid var(--fig-line-strong);
+	border-radius: 0.5rem;
+	background: var(--pst-color-background);
+	color: var(--pst-color-text-muted);
+	font-size: var(--fig-text-sm);
+	font-weight: 600;
+}
+.knn-classes input:checked + span {
+	border-color: var(--pst-color-primary);
+	background: color-mix(in srgb, var(--pst-color-primary) 16%, var(--pst-color-background));
+	color: var(--pst-color-text-base);
+}
+.knn-classes input:focus-visible + span {
+	outline: 2px solid var(--pst-color-primary);
+	outline-offset: 2px;
+}
+.knn-classes svg {
+	width: 0.75rem;
+	height: 0.75rem;
+}
+.knn-a {
+	fill: var(--fig-a);
+}
+.knn-b {
+	fill: var(--fig-b);
+}
+
+/* Workflow diagram (workflow.js): a wide and a narrow layout, the one that fits is shown. */
+.wf-art {
+	container-type: inline-size;
+	padding: 1.25rem 1rem;
+}
+.wf-art svg {
+	display: block;
+	width: 100%;
+	height: auto;
+	margin-inline: auto;
+}
+.wf-art .wf-narrow {
+	max-width: 22rem;
+}
+@container (max-width: 559px) {
+	.wf-art .wf-wide {
+		display: none;
+	}
+}
+@container (min-width: 560px) {
+	.wf-art .wf-narrow {
+		display: none;
+	}
+}
+.wf-box {
+	fill: var(--pst-color-surface);
+	stroke: var(--pst-color-border);
+}
+.wf-title {
+	fill: var(--pst-color-text-base);
+	font-size: 15px;
+	font-weight: 600;
+}
+.wf-sub {
+	fill: var(--pst-color-text-muted);
+	font-size: 12px;
+}
+.wf-arrow {
+	stroke: var(--pst-color-text-muted);
+	stroke-width: 1.5;
+}
+.wf-head {
+	fill: var(--pst-color-text-muted);
+}
+.wf-loop {
+	fill: none;
+	stroke: var(--fig-a);
+	stroke-width: 1.5;
+	stroke-dasharray: 5 4;
+}
+.wf-loop-head {
+	fill: var(--fig-a);
+}
+.wf-loop-label {
+	fill: var(--pst-color-primary);
+	font-size: 12px;
+	font-weight: 600;
+	paint-order: stroke;
+	stroke: var(--pst-color-background);
+	stroke-width: 8px;
+	stroke-linejoin: round;
+}
+
+/* Landing page illustration (intro.md). */
+.hero-art {
+	display: block;
+	width: 100%;
+	max-width: 18rem;
+	margin: 1.5rem auto;
+}
